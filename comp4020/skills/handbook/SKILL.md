@@ -32,7 +32,7 @@ https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio
 | `/api/index.json`               | Every content node: `{id, type, title, description, tags, related, meta}`, plus `spec` (the checkable requirement lines) on crit and assessment nodes. `meta` carries the structured facts (`week`, `due`, `weight`, `draft`) — most factual questions are answerable from the index alone. Start here. |
 | `/api/<collection>/<slug>.json` | One node in full: the fields above plus `links` and `body` (complete markdown of the page).                                                                                                                                                                                                             |
 | `/llms.txt`                     | Annotated index of every page on the site (including pages not in the API, e.g. people), grouped by section, with a generated **Key dates** block (every due date, weight and week, plus census and the last day to drop). Draft pages are marked `(draft)`.                                            |
-| `/<page>/index.html.md`         | Any listed page as clean markdown (e.g. `/people/ben-swift/index.html.md`, `/lectures/week-5/index.html.md`). The page's HTML head links it. Prefer this to scraping HTML.                                                                                                                              |
+| `/<page>/index.html.md`         | Any listed page as clean markdown (e.g. `/people/ben-swift/index.html.md`, `/lectures/<slug>/index.html.md`). The page's HTML head links it. Prefer this to scraping HTML.                                                                                                                              |
 | `/llms-full.txt`                | Full text of every page inline (~85k tokens; slide decks left out). The fallback when you can't route a question to a specific node. Draft pages carry a `_Draft: …_` notice line.                                                                                                                      |
 
 This table is the routing map for course **content** — it isn't exhaustive of
@@ -42,8 +42,9 @@ cutoffs) lives at `/api/crit-groups.json`, not a content node, and course
 both are handled by other skills (**radar**, **preflight**, **ship**, **start**,
 **doctor**, **balance**), not this one.
 
-Node collections in the API: `topics` (concepts, policies, how-to guides),
-`assessments`, `crits`, `lectures`. The **people** collection (convenor, TAs,
+Node collections in the API: `topics` (admin and logistics pages only, all
+tagged `admin` and listed at `/admin/`), `assessments`, `crits`, `lectures`
+(each with `title` and `description`). The **people** collection (convenor, TAs,
 guest lecturers) is _not_ in the API — people pages are plain HTML, not
 JSON/markdown (see the people routing rule below).
 
@@ -64,27 +65,27 @@ their markdown twins or HTML instead.
   assessments, `{week, draft}` for crits. Always match by title in the index —
   never construct a slug by guessing, since an assignment's colloquial name
   ("assignment 3") may appear only parenthetically in the title of a
-  differently-slugged node. Crit slug number ≠ week number (crits run weeks
-  2–11, so `01-…` is week 2) — trust `meta.week`, not the slug. `due` is an ISO
-  date; the page `body` (per-node JSON) states the precise time-of-day and
-  timezone rules, so fetch and quote those rather than assuming. If the node's
-  own body doesn't state a time (a draft page often won't), the **assessment**
-  topic's overview table carries the canonical due times — check there before
-  saying the time is unstated.
+  differently-slugged node. A crit's slug number is not its week — trust
+  `meta.week`. `due` is an ISO date; the page `body` (per-node JSON) states the
+  precise time-of-day and timezone rules, so fetch and quote those rather than
+  assuming. If the node's own body doesn't state a time (a draft page often
+  won't), the **assessment** topic's overview table carries the canonical due
+  times — check there before saying the time is unstated.
 - **Policies and course admin** (extensions, academic integrity, marking,
-  enrolment, conduct) and **how-to guides** (submitting work, tool setup) —
-  topics nodes tagged `admin` in the index. Fetch the matching node's JSON and
-  answer from its `body`.
-- **What to hand in, and how long it should be** — the artefact bundle
-  (`PROCESS.md`, `reflections/`, `CLAUDE.md`, the checks) and every indicative
-  word count live on `topics/assessment`, at `#what-you-submit` and
-  `#word-counts`. Route there for any "how much detail / how long / what exactly
-  do I submit" question, whatever the deliverable. A crit or assessment node's
-  `spec` names the artefacts but carries no lengths, and
-  `topics/studio-crit-model` covers only how a crit week is marked — neither
-  answers a length question on its own.
-- **What a lecture or week covers** — `lectures` nodes; their `related` edges
-  list the topics each deck covers.
+  enrolment, conduct) and **how-to guides** (submitting work, tool setup) ---
+  `topics` nodes, all tagged `admin`. Fetch the matching node's JSON and answer
+  from its `body`.
+- **What to hand in, and how long it should be** — `/topics/assessment/`, at
+  `#what-you-submit` and `#word-counts`. Route there for any "what exactly do I
+  submit / how long should it be" question, whatever the deliverable. A crit or
+  assessment node's `spec` has no lengths.
+- **The site contract** (what a deployed page must satisfy for the shipped mark)
+  — `/topics/assessment/#the-site-contract`, machine-readable as markdown in
+  `/api/topics/assessment.json`.
+- **A concept, or what a lecture covers** — concepts are taught in the lectures,
+  published at `/lectures/<slug>/`. Find the slug from the `lectures` nodes in
+  `/api/index.json` (title and description), then fetch the markdown twin at
+  `/lectures/<slug>/index.html.md`.
 - **Who teaches the course** — the People section of `/llms.txt` gives each
   person's role in their description. For contact details, fetch
   `/people/<slug>/` (HTML): the email lives in the page's frontmatter-driven

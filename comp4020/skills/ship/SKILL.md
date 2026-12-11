@@ -81,9 +81,9 @@ scanning is not a guarantee.
 
 ## 4. Flip, enable Actions, deploy
 
-Confirm in one sentence that names what becomes public: _"this makes
-`<repo>` --- all source and all commit history --- permanently public.
-Proceed?"_ Then, and only then:
+Confirm in one sentence that names what becomes public: _"this makes `<repo>` —
+all source and all commit history — permanently public. Proceed?"_ Then, and
+only then:
 
 ```sh
 gh repo edit <owner>/<repo> --visibility public --accept-visibility-change-consequences
