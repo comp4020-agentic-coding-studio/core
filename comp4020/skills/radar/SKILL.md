@@ -16,7 +16,7 @@ effort: low
 ## 1. Resolve the deadlines
 
 ```sh
-"$CLAUDE_PLUGIN_ROOT/scripts/next-deadline.sh"
+"${CLAUDE_PLUGIN_ROOT}/scripts/next-deadline.sh"
 ```
 
 One call gives you today's date, the teaching week, the student's group and
@@ -60,7 +60,7 @@ not-yet-finalised.
 - Flag anything `past` gently. They may have submitted already, or have an
   extension; don't assume they've missed it.
 - Keep it a radar, not a schedule dump. Surface the near horizon and offer "want
-  the whole term's deadlines?" rather than pasting all thirteen rows.
+  the whole term's deadlines?" rather than pasting every row.
 - If a piece is close and high-weight, it's fair to say so. Don't editorialise
   beyond what the dates and weights support.
 

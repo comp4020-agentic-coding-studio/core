@@ -10,7 +10,7 @@
 # Output is TAB-separated. Header rows are `key<TAB>value`; then one row per
 # deliverable, earliest deadline first:
 #
-#   deliverable  STATE  KIND  SLUG  TITLE  WEEK  DEADLINE  TIME_KNOWN  REPO_PREFIX  REFLECTION  PAGE  SESSION  ROOM  MOVED
+#   deliverable  STATE  KIND  SLUG  TITLE  WEEK  DEADLINE  TIME_KNOWN  REPO_PREFIX  PAGE  SESSION  ROOM  MOVED
 #
 #   STATE       past | next | upcoming   (`next` is the first deadline still ahead)
 #               — true only at the `now` header. The `hint` header tells the
@@ -104,16 +104,6 @@ printf '%s' "$payload" | jq -r \
   --arg group "$group" --arg now "$now" --arg today "$today" --arg base "$BASE" '
   def dayoffset: {"Mon":0,"Tue":1,"Wed":2,"Thu":3,"Fri":4}[.];
 
-  # A reflection is a crit-week artefact, named for the crit it answers so the
-  # number in the filename is the number in the repo name. An assessment has
-  # none (its written account is PROCESS.md), and nor does the retro crit that
-  # runs on the assessment repo: both read as an empty column.
-  def reflection($root):
-    . as $d
-    | if $d.kind != "crit" or ($d.slug | endswith("-retro")) then ""
-      else "crit-" + ($d.slug | split("-") | .[0] | tonumber | tostring) + ".md"
-      end;
-
   . as $root
   | ($root.weeks | map({key: (.week|tostring), value: .monday}) | from_entries) as $weeks
   | ($root.groups | map(select(.agent == $group)) | first) as $g
@@ -143,7 +133,7 @@ printf '%s' "$payload" | jq -r \
                end)
             end) as $dl
          | {kind: $d.kind, slug: $d.slug, title: $d.title, week: $d.week,
-            prefix: $d.repoPrefix, reflection: ($d | reflection($root)),
+            prefix: $d.repoPrefix,
             deadline: $dl.deadline, known: $dl.known,
             page: ($base + (if $d.kind == "crit" then "/crits/" else "/assessments/" end)
                    + $d.slug + "/"),
@@ -182,6 +172,6 @@ printf '%s' "$payload" | jq -r \
           elif $next != null and .deadline == $next.deadline then "next"
           else "upcoming" end),
          .kind, .slug, .title, (.week|tostring), .deadline, .known, .prefix,
-         .reflection, .page, .session, .room, .moved]))
+         .page, .session, .room, .moved]))
   | .[] | @tsv
 '
