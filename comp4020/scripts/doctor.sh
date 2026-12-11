@@ -236,7 +236,7 @@ if [ -n "$fly_bin" ]; then
     row WARN flyctl-token "set, but fly status -a $fly_app fails — it's another repo's token, or it's been revoked; the token belongs in this repo's mise.local.toml, not the environment"
   fi
 
-  # The full-stack check-in: the starter deployed and serving at the URL of
+  # The full-stack check-in: the app deployed and serving at the URL of
   # record. The URL is the first fact (curl -f: a stopped machine wakes on the
   # request, so it waits); if it doesn't answer, an empty machine list means
   # nothing has been deployed yet, and anything else means a deploy broke it.
@@ -251,7 +251,7 @@ if [ -n "$fly_bin" ]; then
     fi
   fi
 else
-  row WARN flyctl "not installed (needed from week 7, when the first full-stack repo arrives)"
+  row WARN flyctl "not installed (needed for the full-stack deliverables)"
 fi
 
 # --- Claude Code / strproxy -------------------------------------------------
@@ -336,16 +336,9 @@ else
   row PASS crit-group "COMP4020_GROUP=$group_shown (not checked against the group list)"
 fi
 
-# --- pre-commit key guard (course repos only) -------------------------------
+# --- committed key (inside any git repo) ------------------------------------
 
-if [ -n "$repo_root" ] && [ -f "$repo_root/.githooks/pre-commit" ]; then
-  hooks_path=$(git config core.hooksPath 2>/dev/null)
-  if [ "$hooks_path" = ".githooks" ]; then
-    row PASS key-guard "core.hooksPath=.githooks"
-  else
-    row FAIL key-guard "core.hooksPath is '${hooks_path:-unset}' — the key guard is off; run git config core.hooksPath .githooks"
-  fi
-
+if [ -n "$repo_root" ]; then
   # file:line only — never the matched text. Real keys are random base64url
   # and always carry an uppercase letter; requiring one spares lowercase
   # kebab-case identifiers (CSS classes and the like).
@@ -357,7 +350,7 @@ if [ -n "$repo_root" ] && [ -f "$repo_root/.githooks/pre-commit" ]; then
     row PASS committed-key "nothing key-shaped in the index"
   fi
 else
-  row SKIP key-guard "not inside a course template repo"
+  row SKIP committed-key "not inside a git repo"
 fi
 
 # --- Chrome -----------------------------------------------------------------
@@ -392,33 +385,6 @@ if [ -n "$chrome_raw" ]; then
   fi
 else
   row WARN chrome "not found in the usual place (you may have it installed elsewhere)"
-fi
-
-# --- local development toolchain --------------------------------------------
-
-# A version manager's shim is on PATH whether or not a version is selected: mise
-# installed-but-unset writes its error to stderr and nothing to stdout, so an
-# empty version here means "shim, no version", not "no runtime".
-if have node; then
-  node_version=$(node --version 2>/dev/null)
-  case "$node_version" in
-  v24.*) row PASS node "$node_version" ;;
-  "") row WARN node "on PATH but reports no version — a version manager shim with nothing selected; mise use -g node@24" ;;
-  *) row WARN node "$node_version (starter templates expect Node 24)" ;;
-  esac
-else
-  row FAIL node "not installed — starter templates need Node 24"
-fi
-
-if have pnpm; then
-  pnpm_version=$(pnpm --version 2>/dev/null)
-  case "$pnpm_version" in
-  11.*) row PASS pnpm "$pnpm_version" ;;
-  "") row WARN pnpm "on PATH but reports no version — a version manager shim with nothing selected; mise use -g pnpm@11" ;;
-  *) row WARN pnpm "$pnpm_version (starter templates expect pnpm 11)" ;;
-  esac
-else
-  row FAIL pnpm "not installed — starter templates need pnpm 11"
 fi
 
 # --- claude code ------------------------------------------------------------
@@ -469,7 +435,7 @@ fi
 if have mise; then
   row PASS mise "$(mise --version 2>/dev/null | head -1)"
 else
-  row WARN mise "not installed — how the course installs its command-line tools; another manager is fine if it supplies the template's Node and pnpm versions"
+  row WARN mise "not installed — how the course installs its command-line tools; another manager is fine"
 fi
 
 # --- summary ----------------------------------------------------------------

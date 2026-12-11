@@ -3,7 +3,7 @@ name: doctor
 description:
   Checks a COMP4020/COMP8020 student's machine against the course's required
   environment — Git, the GitHub CLI (gh), course GitHub org membership, flyctl,
-  Claude Code and its proxy config, Chrome, Node, pnpm, mise and jq — including
+  Claude Code and its proxy config, Chrome, mise and jq — including
   whether the tools that hit external services are actually authenticated and
   whether the course plugins are on their latest versions, then offers to fix
   what's broken. Use for "check my setup", "is everything installed", "why isn't
@@ -23,13 +23,12 @@ there rather than restating the setup steps.
 ## 1. Run the check script
 
 ```sh
-"$CLAUDE_PLUGIN_ROOT/scripts/doctor.sh"
+"${CLAUDE_PLUGIN_ROOT}/scripts/doctor.sh"
 ```
 
-If `$CLAUDE_PLUGIN_ROOT` isn't set, the script is at `scripts/doctor.sh` inside
-the installed `comp4020` plugin (under `~/.claude/plugins/`); find it rather
-than performing the checks by hand, so every student gets the same verdicts.
-`--no-network` skips the checks that call out, if they're offline and impatient.
+Run the script rather than performing the checks by hand, so every student gets
+the same verdicts. `--no-network` skips the checks that call out, if they're
+offline and impatient.
 
 It prints one TAB-separated row per check — `STATUS`, `CHECK`, `DETAIL` — and
 detects the platform itself (macOS, Linux, WSL). Everything it reports is a
@@ -67,12 +66,6 @@ Most rows say what they mean. These are the ones that need judgement:
   rather than as a standalone edit, so the pin lands beside the key it applies
   to. A student on their own plan can ignore it: the pin only binds sessions
   going through the course key.
-- **`key-guard` FAIL** — the template repos ship a pre-commit hook that stops a
-  key being committed, and `core.hooksPath` isn't pointing at it, so the guard
-  is off. `git config core.hooksPath .githooks` in the repo restores it, in any
-  shell. (`pnpm install` sets it too, but on native Windows the templates'
-  POSIX-only `prepare` script fails before it does.) Read this together with
-  `committed-key`: the guard being off is why a key could get in.
 - **`claude-code` WARN** — the session is running but `claude` isn't on PATH.
   Nothing is broken in front of them, which is exactly the problem: the status
   line and anything else that shells out to `claude` fail quietly. Usually a
@@ -92,17 +85,16 @@ Most rows say what they mean. These are the ones that need judgement:
   unreachable, or answered with something unexpected. That is not evidence they
   aren't a member — students who can already clone and push their repo are
   living proof. Have them re-run it before anyone acts on it.
-- **`flyctl` WARN** — only matters from the full-stack half: the first
-  full-stack repo arrives at the start of week 7 and its starter is deployed at
-  the week 7 crit's door. Say so rather than presenting it as an outstanding
-  failure in week 3; `mise use -g flyctl` is the whole install. There is no
+- **`flyctl` WARN** — only matters for the full-stack deliverables. Say so
+  rather than presenting it as an outstanding failure before the first one;
+  `mise use -g flyctl` is the whole install. There is no
   Fly.io account to create and no `flyctl auth login`: the course covers Fly
   billing and holds every app, so also remind them not to sign up or add a
   payment method.
 - **`flyctl-token` WARN** — students reach their app with a token the course DMs
-  them on Ed when their first full-stack repo is created (start of week 7), as a
-  block that's pasted into the repo's gitignored `mise.local.toml`; onboard step
-  7 on the site covers it. "Not found" before then is expected. From inside a
+  them on Ed when their first full-stack repo is created, as a block for a
+  gitignored `mise.local.toml` in the repo; the site's onboarding page covers
+  it. "Not found" before then is expected. From inside a
   course repo the row proves the token against that repo's own app, so "found in
   `mise.local.toml`, but `fly status` fails" means the file holds a different
   repo's token (each full-stack repo gets its own) or that token has been
@@ -121,10 +113,9 @@ Most rows say what they mean. These are the ones that need judgement:
   `mise exec -- flyctl ...`, or clear the variable (PowerShell:
   `[Environment]::SetEnvironmentVariable('FLY_API_TOKEN', $null, 'User')`, then
   a fresh terminal).
-- **`flyctl-deployed` WARN** — the token works but nothing has been deployed:
-  this is the week 7 check-in itself, so the fix is the one command in the
-  detail, run from inside the repo, then the URL in a browser. The untouched
-  starter is what's expected; there is nothing to build first. A FAIL on this
+- **`flyctl-deployed` WARN** — the token works but nothing has been deployed.
+  Expected until the student has an app to deploy; the command in the detail is
+  how, run from inside the repo. A FAIL on this
   row is different: a machine exists but the URL doesn't answer, so a deploy
   broke the app rather than the setup — `mise exec -- flyctl logs -a <repo>`
   from inside the repo says how, and the previous deploy is not restored
@@ -144,12 +135,10 @@ Most rows say what they mean. These are the ones that need judgement:
 - **`committed-key` FAIL** — report the file and line **only, never the matched
   value**. The key has to come out of the file; if the commit was ever pushed,
   treat it as leaked and get it rotated via a private Ed thread.
-- **`mise` WARN** — mise is how the course installs its command-line tools, and
-  every starter template pins its Node and pnpm versions in `mise.toml`. Do not
-  call a student off piste merely for using nvm, Volta, asdf or system
-  installers: `node` and `pnpm` working at the template's versions is
-  sufficient. Explain that tutor support reproduces runtime problems with mise;
-  offer `mise install` from the repo root if they want the supported path.
+- **`mise` WARN** — mise is how the course installs its command-line tools.
+  Don't call a student off piste for using another manager; tutor support
+  reproduces runtime problems with mise, so offer it if they want the supported
+  path.
 
 One thing the script deliberately doesn't check: **permission mode**. If you can
 see they're in default or plan mode, mention auto mode as a flow improvement —
