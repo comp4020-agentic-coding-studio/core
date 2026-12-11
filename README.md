@@ -44,8 +44,8 @@ isn't installed at that scope, re-run it with the `--scope` you installed under
 ### handbook
 
 Answers course-admin questions — "when is assignment 3 due and how much is it
-worth?", "what's the extension policy?", "what does the week 4 lecture cover?" —
-by querying the live course website (its JSON content-graph API and `llms.txt`
+worth?", "what's the extension policy?", "what does the caching lecture cover?"
+— by querying the live course website (its JSON content-graph API and `llms.txt`
 endpoints). The skill holds no course facts itself, only knowledge of where to
 look, so its answers are always as current as the site. It triggers
 automatically on questions about the course, or invoke it directly with
@@ -77,12 +77,11 @@ in this repo" does just that. Or ask to "set up my key".
 The setup **diagnostician**, and onboard's counterpart: one `scripts/doctor.sh`
 run reports Git, the GitHub CLI and its auth, course org membership, flyctl, the
 proxy config and a live `/api/me` probe (which doubles as an "am I on the VPN?"
-check), the crit group, the template's pre-commit key guard, Claude Code,
-Chrome, `jq` and mise. The script gathers facts on any machine — no `jq`, no
-configuration, macOS or Linux or WSL or Git Bash — and the skill interprets
-them, cross-checks the site's own tool list, and **offers to fix** what's
-broken, confirming each step. Invoke with `/comp4020:doctor` or ask "is my setup
-right?".
+check), the crit group, a committed key, Claude Code, Chrome, `jq` and mise. The
+script gathers facts on any machine — no `jq`, no configuration, macOS or Linux
+or WSL or Git Bash — and the skill interprets them, cross-checks the site's own
+tool list, and **offers to fix** what's broken, confirming each step. Invoke
+with `/comp4020:doctor` or ask "is my setup right?".
 
 ### radar
 
@@ -97,44 +96,45 @@ ask "what's due?" / "what should I work on?".
 
 ### start
 
-Sets up the repo for a new weekly crit prototype or an assignment. The course
-provisions each repo (private, from the starter template); this skill clones it,
-then **merges the student's `CLAUDE.md` / `AGENTS.md` harness forward** from
-last week's repo rather than resetting them to boilerplate, keeping the rules
-they've accreted and taking the template's new material. Asks whether they're
-keeping their stack or switching, refuses to carry the prototype source or
-reflections across, and pulls the week's spec so the student can turn it into
-their own tests. Knows which weeks don't start a fresh prototype (the retro
-crits, and weeks 9–11, which run on the final-project repo). Invoke with
-`/comp4020:start` or ask to "start this week's prototype".
+Clones the repo the course provisioned for the next deliverable (private, empty
+apart from a README linking the brief and the contract), fetches the brief, the
+spec and the site contract, and tells the student's agent the cutoff and the
+derived URL. It then stops: the stack, instruction file, tests and CI are the
+student's to choose. For Fly deliverables it states the platform facts (app
+name, token, limits). Invoke with `/comp4020:start` or ask to "start this week's
+prototype".
 
 ### preflight
 
-Checks that work is actually submittable before a crit or assignment deadline:
-cross-references the assessment spec (from the site) with the local repo — clean
-tree, everything pushed to GitHub, marker can see it, required structure present
-— and, in the full-stack half, that the deploy is healthy and reachable. Offers
-to run the safe fixes (commit, push), but leaves the actual submission to the
-student. Invoke with `/comp4020:preflight` or ask "am I ready to submit?".
+Reports whether the repo is pushed, public and live at its derived URL, and
+whether the secret scan is clean, then lists the site contract and the brief's
+spec lines so the student can see what their own tests need to cover. It does
+not run the contract checks. Invoke with `/comp4020:preflight` or ask "am I
+ready to submit?".
 
 ### ship
 
-The one irreversible act in the course, treated accordingly: re-runs preflight,
-scans the working tree **and history** for secrets, then — with explicit
-confirmation — flips the repo public, enables GitHub Pages (as a workflow site),
-and verifies the live URL actually serves. In the final-project run (weeks 9–11)
-it also tags the crit-cutoff state. Invoke with `/comp4020:ship` or say "ship
-it" / "make my repo public".
+The one irreversible act in the course, treated accordingly, and run only when
+the student types `/comp4020:ship`. It re-runs preflight, scans the working tree
+**and history** for secrets, then, with explicit confirmation, flips the repo
+public and enables GitHub Actions. It has the student's agent trigger whatever
+deploy the repo has, and polls the derived URL until the site serves. In a repo
+shared by several crits it also tags the cutoff state.
+
+### quiz
+
+`/comp4020:quiz [concept or lecture name]` lists the published lectures, or
+takes the one named, and quizzes the student on it one question at a time. It
+finishes by naming the slides worth rereading. It reads only the lecture and
+never writes to the repo. Student-invoked only.
 
 ### riff
 
 Sets a pod up for the riff, the part of the crit session where a pod writes the
-prompt the group's crit agent runs afterwards. The pod repos (a copy of the
-agent's final project, each on its own Fly app) are made at crit 8 and carried
-through crits 9 and 10, and numbered because pods are dealt on the day. This
-skill works out which crit is running and which repo the pod has, then helps the
-pod draft and push `prompt.md`, aimed at the next brief. Invoke with
-`/comp4020:riff` or ask to "start the riff".
+prompt the group's crit agent runs afterwards. This skill works out which crit
+is running and which repo the pod has, then helps the pod draft and push
+`prompt.md`, aimed at the next brief. Invoke with `/comp4020:riff` or ask to
+"start the riff".
 
 ### help
 
