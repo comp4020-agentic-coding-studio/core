@@ -32,12 +32,13 @@ isn't the answer:
 
 - the student **names a target**; that wins
 - its repo is **already cloned and under way**; the target is the row after it
-- **`next` shares its `REPO_PREFIX` with an assessment row** still ahead (a retro
-  crit): the target is that assessment, since the retro presents it
+- **`next` shares its `REPO_PREFIX` with an assessment row** still ahead (a
+  retro crit): the target is that assessment, since the retro presents it
 - **two rows share the `next` deadline**: ask which they're starting
 - **no `next` row**: the deliverables are done; say so and stop
 
-On `status ok-no-group`, ask which group they're in and offer **onboard** step 5.
+On `status ok-no-group`, ask which group they're in and offer **onboard**
+step 5.
 
 The repo is `<REPO_PREFIX>-<handle>` in lowercase. A prefix shared with a
 deliverable they already have means the same repo: no new clone, so skip to

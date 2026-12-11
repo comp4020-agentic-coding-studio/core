@@ -3,12 +3,12 @@ name: doctor
 description:
   Checks a COMP4020/COMP8020 student's machine against the course's required
   environment — Git, the GitHub CLI (gh), course GitHub org membership, flyctl,
-  Claude Code and its proxy config, Chrome, mise and jq — including
-  whether the tools that hit external services are actually authenticated and
-  whether the course plugins are on their latest versions, then offers to fix
-  what's broken. Use for "check my setup", "is everything installed", "why isn't
-  gh/fly/claude working", "am I in the course GitHub org", "are my course
-  plugins up to date", or any setup/environment health check.
+  Claude Code and its proxy config, Chrome, mise and jq — including whether the
+  tools that hit external services are actually authenticated and whether the
+  course plugins are on their latest versions, then offers to fix what's broken.
+  Use for "check my setup", "is everything installed", "why isn't gh/fly/claude
+  working", "am I in the course GitHub org", "are my course plugins up to date",
+  or any setup/environment health check.
 allowed-tools: Bash, Read, Edit, Write, WebFetch
 model: sonnet
 effort: medium
@@ -87,19 +87,18 @@ Most rows say what they mean. These are the ones that need judgement:
   living proof. Have them re-run it before anyone acts on it.
 - **`flyctl` WARN** — only matters for the full-stack deliverables. Say so
   rather than presenting it as an outstanding failure before the first one;
-  `mise use -g flyctl` is the whole install. There is no
-  Fly.io account to create and no `flyctl auth login`: the course covers Fly
-  billing and holds every app, so also remind them not to sign up or add a
-  payment method.
+  `mise use -g flyctl` is the whole install. There is no Fly.io account to
+  create and no `flyctl auth login`: the course covers Fly billing and holds
+  every app, so also remind them not to sign up or add a payment method.
 - **`flyctl-token` WARN** — students reach their app with a token the course DMs
   them on Ed when their first full-stack repo is created, as a block for a
   gitignored `mise.local.toml` in the repo; the site's onboarding page covers
-  it. "Not found" before then is expected. From inside a
-  course repo the row proves the token against that repo's own app, so "found in
-  `mise.local.toml`, but `fly status` fails" means the file holds a different
-  repo's token (each full-stack repo gets its own) or that token has been
-  revoked — the app is provisioned before the token is ever sent, so a missing
-  app is not the explanation. The token reaches one app and nothing else.
+  it. "Not found" before then is expected. From inside a course repo the row
+  proves the token against that repo's own app, so "found in `mise.local.toml`,
+  but `fly status` fails" means the file holds a different repo's token (each
+  full-stack repo gets its own) or that token has been revoked — the app is
+  provisioned before the token is ever sent, so a missing app is not the
+  explanation. The token reaches one app and nothing else.
 - **`flyctl-token-shape` FAIL** — half a token. A Fly token is two macaroons
   joined by a comma, and with the second one gone flyctl can still read the
   token's id, so its errors name the token and look like it is being read:
@@ -115,11 +114,10 @@ Most rows say what they mean. These are the ones that need judgement:
   a fresh terminal).
 - **`flyctl-deployed` WARN** — the token works but nothing has been deployed.
   Expected until the student has an app to deploy; the command in the detail is
-  how, run from inside the repo. A FAIL on this
-  row is different: a machine exists but the URL doesn't answer, so a deploy
-  broke the app rather than the setup — `mise exec -- flyctl logs -a <repo>`
-  from inside the repo says how, and the previous deploy is not restored
-  automatically.
+  how, run from inside the repo. A FAIL on this row is different: a machine
+  exists but the URL doesn't answer, so a deploy broke the app rather than the
+  setup — `mise exec -- flyctl logs -a <repo>` from inside the repo says how,
+  and the previous deploy is not restored automatically.
 - **`plugin-comp4020` WARN** — the course skills churn early in the semester, so
   a stale copy answers with last week's facts instead of failing loudly. The fix
   is `claude plugin update comp4020@comp4020` and a restart, which is why it's

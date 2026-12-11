@@ -2,9 +2,9 @@
 name: ship
 description:
   Ships a COMP4020/COMP8020 deliverable — scans for secrets, flips the repo
-  public, enables GitHub Actions, gets the site deployed and checks the live
-  URL serves. Student-invoked only (/comp4020:ship). Not for checking whether
-  the work is ready; that's preflight.
+  public, enables GitHub Actions, gets the site deployed and checks the live URL
+  serves. Student-invoked only (/comp4020:ship). Not for checking whether the
+  work is ready; that's preflight.
 disable-model-invocation: true
 allowed-tools: Bash, Read, WebFetch, Glob, Grep
 model: sonnet
@@ -81,9 +81,9 @@ scanning is not a guarantee.
 
 ## 4. Flip, enable Actions, deploy
 
-Confirm in one sentence that names what becomes public: _"this makes `<repo>`
---- all source and all commit history --- permanently public. Proceed?"_ Then,
-and only then:
+Confirm in one sentence that names what becomes public: _"this makes
+`<repo>` --- all source and all commit history --- permanently public.
+Proceed?"_ Then, and only then:
 
 ```sh
 gh repo edit <owner>/<repo> --visibility public --accept-visibility-change-consequences
