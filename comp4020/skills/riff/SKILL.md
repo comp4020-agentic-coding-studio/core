@@ -31,7 +31,7 @@ screen. Be quick, and don't ask anything the tutor has already said out loud.
 ## 1. Which crit, and which pod?
 
 ```sh
-"$CLAUDE_PLUGIN_ROOT/scripts/next-deadline.sh"
+"${CLAUDE_PLUGIN_ROOT}/scripts/next-deadline.sh"
 ```
 
 The riff runs in **today's** crit, so the target is the `deliverable` row whose
@@ -39,11 +39,10 @@ The riff runs in **today's** crit, so the target is the `deliverable` row whose
 `https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/api/crit-groups.json`
 and find that crit's entry in `deliverables`:
 
-- `riffPrefix` names the repos. It can belong to an earlier crit (the crit 8
-  repos carry on through crits 9 and 10), so read it rather than building it
-  from the crit number. If the entry has `riffSeeds` and the group is a key in
-  it, that group starts fresh repos this week: use its own `riffPrefix` from
-  there instead.
+- `riffPrefix` names the repos. It can belong to an earlier crit (pod repos
+  carry on across crits), so read it rather than building it from the crit
+  number. If the entry has `riffSeeds` and the group is a key in it, that group
+  starts fresh repos this week: use its own `riffPrefix` from there instead.
 - `promptFor` is the slug of the deliverable the prompt aims at. Its brief is
   `https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/api/crits/<slug>.json`,
   or `.../api/assessments/<slug>.json` when that slug's `kind` is `assessment`.
@@ -67,11 +66,12 @@ If it 404s, check the number and the group with the tutor, and never
 `gh repo create`. If `prompt.md` already exists at the root, another pod has
 taken this number this week: stop and sort it out in the session.
 
-Then get oriented fast: open the live app, read `CLAUDE.md` (the block at the
-top governs this repo), `README.md` (what the agent thinks good means for this
-app) and `git log --oneline | head -30`. From crit 9 on the history includes the
-last pod's run: `git show prompt-crit<N>:prompt.md` is the prompt that drove it,
-for the latest `prompt-crit<N>` tag.
+Then get oriented fast: open the live app, read the repo's instruction file
+(`AGENTS.md`, or `CLAUDE.md` if that is what exists; the block at the top
+governs this repo), `README.md` (what the agent thinks good means for this app)
+and `git log --oneline | head -30`. Once a pod has run, the history includes it:
+`git show prompt-crit<N>:prompt.md` is the prompt that drove it, for the latest
+`prompt-crit<N>` tag.
 
 Fetch the target brief from step 1 and read it with the pod.
 
@@ -107,8 +107,7 @@ git add prompt.md && git commit -m "prompt: pod <pod>" && git push
 Everyone in the cohort has push access to these repos, so anyone in the pod can
 push. A prompt that isn't on `main` when the session ends doesn't get run.
 
-Nothing here is assessed and there's nothing to submit — no reflection entry, no
-`PROCESS.md` for it.
+Nothing here is assessed and there's nothing to submit.
 
 ## Notes
 
