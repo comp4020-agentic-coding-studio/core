@@ -11,8 +11,8 @@ const PATTERNS = [
   {
     // Real keys are random base64url and always carry an uppercase letter;
     // requiring one (case-sensitively) spares lowercase kebab-case identifiers
-    // like CSS's .sk-loading-placeholder-wrapper. The pre-commit hook and
-    // doctor apply the same rule.
+    // like CSS's .sk-loading-placeholder-wrapper. doctor applies the same
+    // rule.
     name: "COMP4020 course key",
     source: String.raw`\bsk-(?!ant-)(?=[A-Za-z0-9_-]*[A-Z])[A-Za-z0-9_-]{20,}\b`,
     flags: "",

@@ -111,10 +111,8 @@ if [ "$missing" -gt 0 ]; then
   echo "" >&2
   echo "$missing of $checked referenced asset(s) did not resolve." >&2
   echo "The page serves but will render without them. A root-absolute ref" >&2
-  echo "(/_astro/..., /assets/...) under a project Pages URL is the usual" >&2
-  echo "cause: the build is configured for the domain root, not for" >&2
-  echo "${base}. Set the base path and redeploy — the stack skill" >&2
-  echo "wires it up, or set Astro's \`base\` by hand." >&2
+  echo "(/assets/..., /_astro/...) under a project Pages URL resolves against" >&2
+  echo "the domain root, not ${base} — the base path is wrong." >&2
   exit 2
 fi
 
