@@ -33,9 +33,9 @@ Three things to respect:
   `session`/`cutoff`/`room` headers are the standing slot, so don't quote them
   for that week.
 - **`time_known no`** — the date is real but the time is a sort key. For a crit
-  that means `$COMP4020_GROUP` is unset (say "two hours before your session",
-  and offer **onboard** step 5 to fix it permanently). For an assessment it
-  always means the time of day lives on the assessment page: fetch
+  that means `$COMP4020_GROUP` is unset (say "before your session", and offer
+  **onboard** step 5 to fix it permanently). For an assessment it always means
+  the time of day lives on the assessment page: fetch
   `/api/assessments/<slug>.json` and quote the `body`, never end-of-day.
 - **`in_teaching_break yes`** — nothing is due this week; look to the
   resumption.

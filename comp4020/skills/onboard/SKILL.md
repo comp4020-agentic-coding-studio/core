@@ -159,10 +159,10 @@ never-sent invitation look identical from here and have different fixes.
 
 ## 5. Record your crit group
 
-The crit cutoff is two hours before **your group's** session, so it's a
-different time for every group — and the skills that quote deadlines can only
-name the real one if they know the group. Ask. Students know their group by its
-agent's name — Shitao, Bada, Baishi, and so on — and the group table on the
+The crit cutoff is set from **your group's** session, so it's a different time
+for every group — and the skills that quote deadlines can only name the real one
+if they know the group. Ask. Students know their group by its agent's name —
+Shitao, Bada, Baishi, and so on — and the group table on the
 [crits page](https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/crits/)
 maps names to session times if they only know their timetable slot.
 

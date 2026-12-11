@@ -4,7 +4,7 @@
 #
 # Fetches the published crit-group data and turns it into an ordered list of
 # every deliverable with a real deadline attached, so that no skill has to
-# re-derive "the cutoff is two hours before your group's session, in the week
+# re-derive "the cutoff is set from your group's session, in the week
 # whose Monday is in the calendar, except during the teaching break".
 #
 # Output is TAB-separated. Header rows are `key<TAB>value`; then one row per
