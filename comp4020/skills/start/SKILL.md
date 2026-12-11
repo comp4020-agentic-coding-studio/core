@@ -14,10 +14,12 @@ effort: medium
 
 # COMP4020 start
 
-The course provisions one private repo per student per deliverable, empty apart
-from a README that links the brief and the contract. Stack, instruction file,
-tests, CI and hooks are the student's to choose and build with their agent. This
-skill gets them to the empty repo with the facts in hand, then stops.
+The course provisions one private repo per student per deliverable, holding only
+a README that links the brief and the contract, and a `.gitignore` covering
+`.claude/` and `mise.local.toml` (the course key and Fly token). Stack,
+instruction file, tests, CI and hooks are the student's to choose and build with
+their agent. This skill gets them to the empty repo with the facts in hand, then
+stops.
 
 ## 1. Which deliverable?
 
@@ -51,8 +53,8 @@ gh repo clone comp4020-agentic-coding-studio/<REPO_PREFIX>-<handle>
 ```
 
 `gh repo clone` writes into the current directory, so `cd` to where they keep
-course repos first (offer to create `~/comp4020/` on the first run). The repo
-has one README commit. Never `gh repo create`, and confirm before any push.
+course repos first (offer to create `~/comp4020/` on the first run). Never
+`gh repo create`, and confirm before any push.
 
 If the repo isn't there, run **doctor** and read its `org` row: inactive
 membership is the common cause, and provisioning skips anyone who hasn't joined.
@@ -92,7 +94,7 @@ The repo stays private, with Actions off, until **ship** flips it.
 
 - the Fly app is named after the repo, in lowercase
 - the token arrives by Ed DM when the repo is created, as a block for a
-  `mise.local.toml` in the repo root; that file must be gitignored
+  `mise.local.toml` in the repo root, which the provisioned `.gitignore` covers
 - machine shape limits are at `/topics/hosting-access/`
 - the site's onboarding page covers the full setup, and **doctor** checks the
   token against the app
