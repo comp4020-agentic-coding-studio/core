@@ -77,7 +77,8 @@ State, from what you fetched:
 - the cutoff, from the `next` row, with its time
 - the derived URL the shipped mark reads, with `<repo>` in lowercase:
   `https://comp4020-agentic-coding-studio.github.io/<repo>/` for a Pages
-  deliverable, `https://<repo>.fly.dev/` for a Fly one (the brief says which)
+  deliverable, `https://<repo>.fly.dev/` for a Fly one (the deliverable's `host`
+  in `/api/crit-groups.json` says which)
 - the site contract, as published
 - the brief and the spec lines
 

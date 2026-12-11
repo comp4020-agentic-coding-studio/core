@@ -34,8 +34,8 @@ assuming end-of-day. A non-empty `MOVED` column means the row's `DEADLINE`,
 
 Fetch the deliverable's JSON (`/api/crits/<slug>.json` or
 `/api/assessments/<slug>.json`, linked from the `PAGE` column): `body` is the
-brief, `spec` the contract lines, `meta` carries `weight`. The brief says
-whether it deploys to GitHub Pages or Fly.
+brief, `spec` the contract lines, `meta` carries `weight`. The deliverable's
+`host` in `/api/crit-groups.json` is `pages` or `fly`.
 
 The repo defaults to the git repo in the current directory. Confirm it
 (`gh repo view`, `git remote -v`) before judging it. The derived URL, with

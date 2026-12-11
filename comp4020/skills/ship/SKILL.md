@@ -44,8 +44,8 @@ The deployed site lives at the derived URL, with `<repo>` in lowercase:
 - GitHub Pages: `https://comp4020-agentic-coding-studio.github.io/<repo>/`
 - Fly: `https://<repo>.fly.dev/`
 
-The deliverable's brief says which it is (`/api/crits/<slug>.json` or
-`/api/assessments/<slug>.json`).
+The deliverable's `host` in `/api/crit-groups.json` says which: `pages` or
+`fly`.
 
 ## 2. Is it ready?
 
