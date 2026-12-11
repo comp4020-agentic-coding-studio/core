@@ -25,13 +25,6 @@ claude plugin uninstall comp4020-statusline@comp4020   # if installed
 rm -rf ~/.claude/comp4020
 ```
 
-If they also installed the student-contributed skills, remove those too:
-
-```sh
-claude plugin uninstall contrib@comp4020-contrib
-claude plugin marketplace remove comp4020-contrib
-```
-
 ## What stays
 
 Their repos, their GitHub org membership (the convenor off-boards the org at the

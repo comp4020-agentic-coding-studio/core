@@ -42,9 +42,9 @@ The student gets theirs from Canvas — you can't fetch it for them, it's behind
 an access quiz:
 
 1. On [canvas.anu.edu.au](https://canvas.anu.edu.au), in the course, find the
-   **"Start here"** module (open from 10am Wednesday of week 1; the
+   **"Start here"** module (the
    [course access page](https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/topics/llm-access/#step-2-get-your-key)
-   carries the current release detail).
+   says when it opens).
 2. Work through it in order — Canvas unlocks each item only as the one before it
    is finished, so a step that looks locked is usually just waiting on the
    previous one. Tick off the VPN step. Next is a **research participation**
@@ -115,20 +115,15 @@ Notes:
   common cause of a "revoked-looking" key that's actually fine.
 - **Never echo the key back**, and never suggest sending it anywhere except the
   strproxy host.
-- **The key never goes in a tracked file.** `~/.claude/settings.json` — the file
-  in their home directory, outside every repo — satisfies that by construction,
-  and is where most students' key belongs. A student asking whether a key there
-  is unsafe, or should be moved or deleted, has misread the warning: the answer
-  is no, leave it. What git tracks is a `.claude/settings.json` _inside_ a repo,
-  which is a different file. The dual-plan branch writes
-  `.claude/settings.local.json`, and only after `git check-ignore` proves that
-  path is ignored — which the course templates guarantee by ignoring the whole
-  `.claude/` directory, and which no other repo guarantees. The templates also
-  ship a pre-commit hook (activated by `pnpm install`) that blocks any commit
-  containing something key-shaped — if a student hits that block, the fix is to
-  take the key out of the file, never `git commit --no-verify`. A key that has
-  already been pushed is leaked: private Ed thread to the teaching team to get
-  it rotated.
+- **The course key must never be committed.** `~/.claude/settings.json`, in
+  their home directory outside every repo, satisfies that by construction. A
+  student asking whether a key there is unsafe, or should be moved or deleted,
+  has misread the warning: leave it. What git tracks is a
+  `.claude/settings.json` _inside_ a repo, a different file. The dual-plan
+  branch writes `.claude/settings.local.json` and only after `git check-ignore`
+  proves the path is ignored. `/ship` scans the tree and history for the key
+  before the repo goes public. A key that has already been pushed is leaked:
+  private Ed thread to the teaching team to get it rotated.
 
 ## 3. Verify the round-trip
 
@@ -146,11 +141,11 @@ Two independent confirmations:
 
 ## 4. Join the course GitHub org
 
-The other thing that must be true before week 1. Weekly repos are generated for
-students inside `comp4020-agentic-coding-studio`, and until the invitation is
-accepted there is nothing to generate them into. Doctor's `org` check reports
-the state; if it's `pending`, one call accepts it (their account, so confirm
-first):
+The other thing that must be true before the first deliverable. Weekly repos are
+generated for students inside `comp4020-agentic-coding-studio`, and until the
+invitation is accepted there is nothing to generate them into. Doctor's `org`
+check reports the state; if it's `pending`, one call accepts it (their account,
+so confirm first):
 
 ```sh
 gh api --method PATCH user/memberships/orgs/comp4020-agentic-coding-studio \
